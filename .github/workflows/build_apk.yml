@@ -13,13 +13,11 @@ jobs:
         with:
           gradle-version: '8.4'
       - name: Download Stockfish ARM64
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          API_HOST="https://github.com"
-          API_PATH="repos/official-stockfish/Stockfish/releases/latest"
-          URL=$(curl -s "https://${API_HOST}/${API_PATH}" | grep "browser_download_url" | grep "android-armv8" | head -n 1 | cut -d '"' -f 4)
-          echo "Downloading: $URL"
-          wget -q "$URL" -O sf.tar
+          gh release download --repo official-stockfish/Stockfish --pattern "*android-armv8*" -O sf.tar
           tar -xf sf.tar
           find . -name "*stockfish*armv8*" -type f -exec cp {} app/src/main/jniLibs/arm64-v8a/libstockfish.so \;
           chmod +x app/src/main/jniLibs/arm64-v8a/libstockfish.so
