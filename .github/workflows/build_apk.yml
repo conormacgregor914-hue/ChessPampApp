@@ -13,9 +13,11 @@ jobs:
         with:
           gradle-version: '8.4'
       - name: Build Fresh Stockfish ARM64 with NNUE
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          git clone --depth 1 https://github.com sf_src
+          gh repo clone official-stockfish/Stockfish sf_src -- --depth 1
           cd sf_src/src
           NDK_BIN=$(find /usr/local/lib/android/sdk/ndk -name "aarch64-linux-android26-clang++" | head -n 1)
           make -j$(nproc) build ARCH=armv8 CXX="$NDK_BIN" LDFLAGS="-static-libstdc++"
