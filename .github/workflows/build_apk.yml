@@ -16,10 +16,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p app/src/main/jniLibs/arm64-v8a
-          gh release download --repo official-stockfish/Stockfish --pattern "*android-armv8*" -O sf.tar
-          tar -xf sf.tar
-          find . -name "*stockfish*armv8*" -type f -exec cp {} app/src/main/jniLibs/arm64-v8a/libstockfish.so \;
+          mkdir -p sf_tmp app/src/main/jniLibs/arm64-v8a
+          gh release download sf_19 --repo official-stockfish/Stockfish --pattern "stockfish-android-armv8.tar" --dir sf_tmp || gh release download --repo official-stockfish/Stockfish --pattern "*android-armv8*.tar" --dir sf_tmp
+          tar -xf sf_tmp/*.tar -C sf_tmp
+          find sf_tmp -type f -name "stockfish*" ! -name "*.tar" | head -n 1 | xargs -I {} cp {} app/src/main/jniLibs/arm64-v8a/libstockfish.so
           chmod +x app/src/main/jniLibs/arm64-v8a/libstockfish.so
           ls -lh app/src/main/jniLibs/arm64-v8a/libstockfish.so
       - name: Build APK
