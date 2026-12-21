@@ -31,7 +31,7 @@ fun ChessBoardScreen() {
     val board = remember { Board() }
     var boardVersion by remember { mutableIntStateOf(0) }
     var selectedSquare by remember { mutableStateOf<Square?>(null) }
-    var legalTargets by remember { mutableStateOf<Set<Square>>(emptySet()) }
+    var legalTargets by remember { mutableStateOf<Set<Square>>(emptySet<Square>()) }
     var gameStatusText by remember { mutableStateOf("Ход белых") }
 
     DisposableEffect(Unit) {
@@ -43,7 +43,7 @@ fun ChessBoardScreen() {
     fun refreshGameState() {
         boardVersion++
         selectedSquare = null
-        legalTargets = emptySet()
+        legalTargets = emptySet<Square>()
         gameStatusText = when {
             board.isMated -> if (board.sideToMove == Side.WHITE) "Мат! Победили чёрные" else "Мат! Победили белые"
             board.isDraw -> "Ничья"
@@ -109,7 +109,7 @@ fun ChessBoardScreen() {
                                 if (p != Piece.NONE && p.pieceSide == board.sideToMove) {
                                     selectedSquare = sq
                                     legalTargets = board.legalMoves().filter { it.from == sq }.map { it.to }.toSet()
-                                } else { selectedSquare = null; legalTargets = emptySet() }
+                                } else { selectedSquare = null; legalTargets = emptySet<Square>() }
                             }
                         }
                     }
