@@ -1,9 +1,5 @@
 name: Build ChessPamp APK
-on:
-  push:
-    branches: [ "main", "master" ]
-  workflow_dispatch:
-
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,16 +12,18 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.4'
-      - name: Download Stockfish Android ARM64 Binary
+      - name: Download Stockfish ARM64
         run: |
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          wget -q https://github.com -O sf.tar
+          H="https://github.com"
+          P="official-stockfish/Stockfish/releases/latest/download/stockfish-android-armv8.tar"
+          wget -q "$H/$P" -O sf.tar
           tar -xf sf.tar
           find . -name "stockfish-android-armv8*" -type f -exec cp {} app/src/main/jniLibs/arm64-v8a/libstockfish.so \;
           chmod +x app/src/main/jniLibs/arm64-v8a/libstockfish.so
-      - name: Build Debug APK
+      - name: Build APK
         run: gradle assembleDebug
-      - name: Upload APK Artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: ChessPamp-ARM64-APK
