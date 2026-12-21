@@ -15,7 +15,9 @@ jobs:
       - name: Download Stockfish ARM64
         run: |
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          URL=$(curl -s https://github.com | grep "browser_download_url" | grep "android-armv8" | head -n 1 | cut -d '"' -f 4)
+          API_HOST="https://github.com"
+          API_PATH="repos/official-stockfish/Stockfish/releases/latest"
+          URL=$(curl -s "https://${API_HOST}/${API_PATH}" | grep "browser_download_url" | grep "android-armv8" | head -n 1 | cut -d '"' -f 4)
           echo "Downloading: $URL"
           wget -q "$URL" -O sf.tar
           tar -xf sf.tar
